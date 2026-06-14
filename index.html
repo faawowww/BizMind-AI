@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>BizMind AI · Konsultan Ide Bisnis Cerdas</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="bizmind.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="hero">
+        <div class="badge-ai">
+          <i class="fas fa-microchip"></i>
+          <span>AI Generasi Terbaru · Rekomendasi Cerdas</span>
+        </div>
+        <h1><i class="fas fa-brain"></i> BizMind AI</h1>
+        <div class="sub">
+          Konsultan Ide Bisnis Interaktif · Optimalkan Peluang Mahasiswa & UMKM
+        </div>
+      </div>
+
+      <div class="dashboard">
+        <div class="form-card">
+          <div style="margin-bottom: 1rem">
+            <span
+              style="
+                background: #e0eff5;
+                padding: 0.2rem 1rem;
+                border-radius: 50px;
+                font-size: 0.75rem;
+                font-weight: 600;
+              "
+              ><i class="fas fa-chalkboard-user"></i> Isi data bisnismu</span
+            >
+          </div>
+          <div class="input-group">
+            <label><i class="fas fa-coins"></i> Modal Awal (Rp)</label>
+            <input
+              type="number"
+              id="modalInput"
+              placeholder="Contoh: 5000000"
+            />
+          </div>
+          <div class="input-group">
+            <label><i class="fas fa-chart-line"></i> Minat Bisnis</label>
+            <select id="minatSelect">
+              <option value="Kuliner & F&B">🍔 Kuliner & F&B</option>
+              <option value="Digital & Teknologi">
+                💻 Digital & Teknologi
+              </option>
+              <option value="Fashion & Aksesoris">
+                👗 Fashion & Aksesoris
+              </option>
+              <option value="Jasa Kreatif (Design, Content)">
+                🎨 Jasa Kreatif
+              </option>
+              <option value="Pendidikan & Kursus">
+                📚 Pendidikan & Kursus
+              </option>
+              <option value="Home & Living">🏠 Home & Living</option>
+              <option value="Agribisnis & Sustainability">
+                🌱 Agribisnis & Sustainability
+              </option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label><i class="fas fa-users"></i> Target Pasar</label>
+            <textarea
+              id="targetInput"
+              placeholder="Contoh: Mahasiswa, Ibu rumah tangga, Profesional muda, Gen Z, Warga sekitar kampus ..."
+            ></textarea>
+          </div>
+          <button id="analyzeBtn">
+            <i class="fas fa-robot"></i> Analisis Bisnis dengan AI
+            <i class="fas fa-sparkles"></i>
+          </button>
+          <div class="footer-note" style="margin-top: 1rem; text-align: left">
+            <i class="fas fa-dice-d6"></i> AI akan memberikan rekomendasi
+            strategi, estimasi ROI, dan ide pengembangan.
+          </div>
+        </div>
+
+        <div class="result-card" id="resultCard">
+          <div class="analysis-header">
+            <h2><i class="fas fa-chart-simple"></i> Analisis Bisnis</h2>
+            <div class="icon-ai">
+              <i class="fas fa-microphone"></i> AI Advisor
+            </div>
+          </div>
+          <div class="analysis-content" id="analysisContent">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                min-height: 280px;
+                text-align: center;
+                color: #5d859e;
+              "
+            >
+              <i
+                class="fas fa-lightbulb"
+                style="font-size: 3rem; opacity: 0.5; margin-bottom: 1rem"
+              ></i>
+              <p style="max-width: 280px">
+                ✨ Isi modal, minat bisnis & target pasar, lalu klik analisis.
+                AI akan memberikan rekomendasi spesial untukmu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <i class="fas fa-chart-line"></i> Simulasi cerdas berbasis data tren
+        pasar & perilaku konsumen Indonesia
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // Elemen DOM
+        const modalInput = document.getElementById("modalInput");
+        const minatSelect = document.getElementById("minatSelect");
+        const targetInput = document.getElementById("targetInput");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+        const analysisContentDiv = document.getElementById("analysisContent");
+
+        async function runAnalysis() {
+          let modalValue = modalInput.value.trim();
+          const minat = minatSelect.value;
+          let targetValue =
+            targetInput.value.trim() || "Mahasiswa, UMKM, komunitas lokal";
+
+          // Validasi sederhana sebelum fetch agar tidak error di server
+          if (!modalValue) {
+            analysisContentDiv.innerHTML = `<p style="color: #d90429; font-weight: 500;"><i class="fas fa-exclamation-triangle"></i> Harap isi kolom Modal Awal terlebih dahulu!</p>`;
+            return;
+          }
+
+          // Tampilkan loader animasi
+          analysisContentDiv.innerHTML = `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 280px;">
+              <div class="loader" style="margin-bottom: 1rem;"></div>
+              <p style="color:#2c7da0;"><i class="fas fa-robot"></i> AI sedang menganalisis pasar & keuangan...</p>
+              <p style="font-size:0.8rem;">Proses ini membutuhkan waktu beberapa detik</p>
+            </div>
+          `;
+
+          try {
+            const response = await fetch(
+              "https://biz-mind-ai-six.vercel.app/api/analisis-bisnis",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  modal: modalValue,
+                  minat: minat,
+                  target: targetValue,
+                }),
+              },
+            );
+
+            const data = await response.json();
+
+            if (data.hasil) {
+              // Tampilkan hasil generasi AI asli dari Node.js Vercel
+              analysisContentDiv.innerHTML = `
+                <div class="suggestion-box" style="border-left: 5px solid #2d6a4f;">
+                  ${data.hasil}
+                </div>
+              `;
+            } else {
+              analysisContentDiv.innerHTML = `<p style="color: red;"><i class="fas fa-bug"></i> Terjadi kesalahan sistem: ${data.error || "Gagal memproses analisis."}</p>`;
+            }
+          } catch (error) {
+            // PERBAIKAN TOTAL: Menghapus instruksi localhost:3000 bawaan agar tidak membingungkan
+            analysisContentDiv.innerHTML = `
+              <div style="color: #d90429; padding: 1rem; text-align: center;">
+                <p style="font-weight: 600;"><i class="fas fa-circle-exclamation"></i> Gagal Terhubung ke Server AI Cloud</p>
+                <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">
+                  Sistem cloud Vercel gagal merespons atau server Anda sedang beristirahat. Pastikan API Vercel Anda aktif.
+                </p>
+                <small style="display:block; margin-top: 1rem; color: #999;">Detail log: ${error.message}</small>
+              </div>
+            `;
+          }
+
+          // Scroll otomatis ke card hasil
+          document
+            .getElementById("resultCard")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        // Event listener untuk tombol click
+        analyzeBtn.addEventListener("click", runAnalysis);
+
+        // Fitur UX: Deteksi tombol Enter
+        const inputs = [modalInput, targetInput];
+        inputs.forEach((inp) => {
+          inp.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              runAnalysis();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
